@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>LSTM Prediksi Saham dengan Data Otomatis</h2>
+
+<form method="POST" style="max-width:720px;">
+    <label>Tanggal Mulai</label><br>
+    <input type="date" name="start_date" value="{{ default_start }}" required style="width:100%; padding:10px;">
+    <br><br>
+    <label>Tanggal Akhir</label><br>
+    <input type="date" name="end_date" value="{{ default_end }}" required style="width:100%; padding:10px;">
+    <br><br>
+    <label>Target (ticker)</label><br>
+    <input type="text" name="target" value="{{ default_ticker }}" placeholder="contoh: ^GSPC" style="width:100%; padding:10px;">
+    <br><br>
+    <label>Fitur tambahan (pisahkan koma, pilihan: GOLD, NASDAQ, SP500, RATE)</label>
+    <input type="text" name="extras" value="{{ default_extras }}" placeholder="GOLD, RATE, NASDAQ" style="width:100%; padding:10px;">
+    <br><br>
+    <button type="submit" style="padding:10px 16px;">Download Data & Jalankan LSTM</button>
+</form>
+
+{% if status %}
+    <p style="margin-top:10px;">{{ status }}</p>
+{% endif %}
+
+{% if table_html %}
+    <h3>Mengunduh data...</h3>
+    <div style="overflow:auto; max-width:900px;">
+        {{ table_html | safe }}
+    </div>
+{% endif %}
+
+{% if table_html %}
+    <h3>Mengunduh data...</h3>
+    <div style="overflow:auto; max-width:900px;">
+        <style>
+            table {
+                border-collapse: separate;
+                border-spacing: 0 8px;
+                width: 100%;
+                font-family: Arial, sans-serif;
+                font-size: 15px;
+                border: none;
+            }
+            th, td {
+                padding: 10px 18px;
+                text-align: center;
+            }
+            th {
+                background-color: #2c3e50;
+                color: white;
+                border-radius: 6px;
+            }
+            tr {
+                background-color: #f9f9f9;
+                border-radius: 6px;
+            }
+            tr:hover {
+                background-color: #eaf2f8;
+            }
+        </style>
+        {{ table_html|safe }}
+    </div>
+{% endif %}
+
+{% if prediction %}
+    <div style="margin-top:20px; background:#2ecc71; color:white; padding:12px; border-radius:6px; max-width:900px;">
+        <strong>Prediksi Berhasil!</strong><br>
+        Estimasi harga penutupan berikutnya (<code>{{ default_ticker }}</code>): 
+        <strong>{{ prediction[0] | round(4) }}</strong>
+    </div>
+
+    <h3 style="margin-top:30px;">📈 Grafik Prediksi (Line Chart)</h3>
+    <canvas id="predChart" width="900" height="400"></canvas>
+
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('predChart');
+        const predData = {{ prediction | tojson | safe }};
+
+        // buat labels dulu
+        const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        const labels = predData.map((_, i) => {
+            let month = (new Date("{{ default_end }}").getMonth() + i + 1) % 12;
+            return monthNames[month];
+        });
+
+        // baru buat chart
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Prediksi Harga',
+                    data: predData,
+                    borderColor: 'rgba(46, 204, 113, 1)',
+                    tension: 0.3,
+                    borderWidth: 2,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: false }
+                }
+            }
+        });
+        </script>
+
+{% endif %}
+
+<!-- === Bagian Upload CSV untuk perbandingan === -->
+<hr style="margin:40px 0;">
+<h3>Unggah Data Saham Aktual (CSV)</h3>
+<form method="POST" enctype="multipart/form-data" action="/upload_csv" style="max-width:720px;">
+    <input type="file" name="csv_file" accept=".csv" required style="padding:8px;">
+    <button type="submit" style="padding:10px 16px;">Tampilkan Prediksi vs Aktual</button>
+</form>
+
+{% endblock %}

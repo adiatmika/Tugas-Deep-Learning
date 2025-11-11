@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Tugas 2: Bidirectional RNN</h3>
+<form method="POST">
+    <label>Masukkan teks awal:</label><br>
+    <textarea name="input_text" rows="3" cols="60" placeholder="Masukkan teks di sini..."></textarea><br><br>
+    <button type="submit">Jalankan Model Bidirectional</button>
+</form>
+
+{% if result %}
+<div style="margin-top:20px; background:#ecf0f1; padding:10px; border-radius:5px;">
+    <h4>Hasil Prediksi:</h4>
+    <p>{{ result }}</p>
+</div>
+{% endif %}
+{% endblock %}

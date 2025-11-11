@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Kalkulator Logika</h2>
+
+<form method="POST" style="max-width:650px; margin-top:20px; background:#f9f9f9; padding:20px; border-radius:8px;">
+    <div style="display:flex; gap:15px; align-items:center; flex-wrap:wrap;">
+        <div>
+            <label for="a">Input A:</label><br>
+            <input type="number" name="a" id="a" min="0" max="1" required 
+                   style="width:80px; padding:8px; text-align:center;">
+        </div>
+
+        <div>
+            <label for="operator">Operator Logika:</label><br>
+            <select name="operator" id="operator" required style="padding:8px; width:120px;">
+                <option value="AND">AND</option>
+                <option value="OR">OR</option>
+                <option value="XOR">XOR</option>
+                <option value="NOT">NOT</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="b">Input B:</label><br>
+            <input type="number" name="b" id="b" min="0" max="1" required 
+                   style="width:80px; padding:8px; text-align:center;">
+        </div>
+
+        <div style="margin-top:22px;">
+            <button type="submit" style="padding:10px 20px;">Hitung Logika</button>
+        </div>
+    </div>
+</form>
+
+{% if result is not none %}
+    <div style="margin-top:20px; background:#2c3e50; color:white; padding:12px; border-radius:6px; max-width:650px;">
+        <strong>Hasil:</strong> {{ result }}
+    </div>
+{% endif %}
+{% endblock %}

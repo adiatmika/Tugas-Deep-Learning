@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas Deep Learning</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #e9eace; /* hijau muda */
+        }
+        header {
+            background-color: #1900a5;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 0.5px;
+        }
+        header p {
+            margin: 4px 0;
+        }
+        .container {
+            display: flex;
+            min-height: 90vh;
+        }
+        aside {
+            background-color: #dfe7f2;
+            width: 230px;
+            padding: 20px;
+        }
+        aside h3 {
+            margin-top: 0;
+        }
+        aside ul {
+            list-style: none;
+            padding: 0;
+        }
+        aside ul li {
+            margin: 12px 0;
+        }
+        aside a {
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        aside a:hover {
+            color: #3366cc;
+        }
+        main {
+            flex: 1;
+            background-color: #cce3c5;
+            padding: 40px;
+            text-align: center;
+        }
+        main h2 {
+            color: #3366cc;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tugas Mata Kuliah Deep Learning</h1>
+        <p><strong>Nama:</strong> I Gusti Bagus Adiatmika</p>
+        <p><strong>NPM:</strong> 50422684</p>
+        <p><strong>Kelas:</strong> 4IA03</p>
+    </header>
+
+    <div class="container">
+        <aside>
+            <h3>Daftar Tugas:</h3>
+            <ul>
+                <li><a href="{{ url_for('tugas1') }}">1. Kalkulator Operator Logika</a></li>
+                <li><a href="{{ url_for('tugas2') }}">2. Prediksi Kata dengan Bidirectional</a></li>
+                <li><a href="{{ url_for('tugas3') }}">3. Prediksi Harga Saham</a></li>
+            </ul>
+        </aside>
+
+        <main>
+            {% block content %}
+            <h2>Tampilan Interface dan hasil dari masing-masing Tugas yang dipilih</h2>
+            {% endblock %}
+        </main>
+    </div>
+</body>
+</html>
